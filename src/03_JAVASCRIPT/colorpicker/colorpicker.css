@@ -1,0 +1,22 @@
+body {
+    background-color: red;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    background-color: orange;
+}
+
+.card {
+    background-color: yellow;
+} 
+
+ul {
+    list-style-type: none;
+    background-color: green;
+}
+
+li {
+    background-color: blue;
+}
