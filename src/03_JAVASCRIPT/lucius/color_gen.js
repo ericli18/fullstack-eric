@@ -4,8 +4,7 @@ const button = document.querySelector("button")
 button.addEventListener("click", () => {
     console.log('button pressed')
     colors.forEach((col) => {
-        [r, g, b] = genRandomColor()
-        col.style.backgroundColor = `rgb(${r}, ${g}, ${b})`
+        col.style.backgroundColor = genRandomColor()
     })
 })
 
@@ -14,5 +13,5 @@ function genRandomColor() {
     let g = Math.floor(Math.random() * 255)
     let b = Math.floor(Math.random() * 255)
 
-    return [r, g, b]
+    return `rgb(${r}, ${g}, ${b})`
 }
