@@ -1,22 +1,31 @@
 body {
-    background-color: red;
+    background-color: #f2dfda;
 }
 
-main {
+#card {
     display: flex;
-    justify-content: center;
-    background-color: orange;
-}
-
-.card {
-    background-color: yellow;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    min-height: 100vh;
 } 
 
-ul {
+#color-generator {
     list-style-type: none;
-    background-color: green;
+    background-color: #f8f0ed;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
 }
 
-li {
+.swatch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: blue;
+    width: 80px;
+    height: 240px;
+    color: rgba(255, 255, 255, 80);
+    font-weight: bold;
 }
