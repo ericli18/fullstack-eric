@@ -17,9 +17,28 @@ function ConditionalRenderList({ count }) {
   return <ol>{items}</ol>;
 }
 
+function SameProp({ content }) {
+  return <div>{content}</div>
+}
+
+function ListLoop() {
+  const names = ["Annie", "Bella", "Katelyn"]
+  return (
+    <ul>
+      {names.map(name => <li>{name}</li>)}
+    </ul>
+  )
+}
+
 function App() {
   const fn = "eva"
   const ln = "cao"
+
+  const content = "hello world!"
+
+  const handleClick = () => {
+    alert(content)
+  }
 
   return (
     <div>
@@ -28,8 +47,11 @@ function App() {
       <h2>Conditonally rendering an odd component </h2>
       <ConditionalRenderList count={5}/>
       <h2>Using props</h2>
+      <SameProp content = {content}/>
       <h2>Looping through a list</h2>
+      <ListLoop/>
       <h2>Calling an event</h2>
+      <button onClick={handleClick}>alert !</button>
     </div>
   )
 }
