@@ -37,6 +37,31 @@ function Andrew(props) {
   return (
     <p>{name} is {smart} units smart</p>
   )
+};
+
+
+
+function listrender(){
+  const people = [
+    "Andrew",
+    "Ananya",
+    "Aeric"
+  ];
+
+  const listItems = people.map(person => <li>{person}</li>);
+  return (<ul>{listItems}</ul>)
+};
+
+function MyButton() {
+  function handleClick() {
+    alert('hell yea');
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Click this bih
+    </button>
+  );
 }
 
 function App(){
@@ -57,7 +82,10 @@ function App(){
       <Andrew name={"Justin"} smart={"100"}/>
 
       <h2>List Rendering</h2>
+      {listrender()}
 
+      <h2>Button</h2>
+      {MyButton()}
     </body>
   )
 }
