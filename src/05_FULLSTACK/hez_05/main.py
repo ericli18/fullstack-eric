@@ -1,18 +1,19 @@
 from flask import Flask
 from flask import request
+from flask import send_file
 
 
 app = Flask(__name__)
 
 @app.route("/")
 def hello_world():
-    return f"This is "
+    return send_file("index.html")
 
 # @app.route("/test")
 # def serveNotes():
 #     return ["Hello","How","ARE","YOU"]
 
-notes = []
+notes = ["Ouuuu"]
 @app.route("/notes", methods = ['GET','POST'])
 def postNotes():
     if request.method == 'GET':
@@ -20,4 +21,7 @@ def postNotes():
     else:
         note = request.get_data(as_text = True)
         notes.append(note)
-        return note
+        return notes
+
+if __name__ == "__main__":
+    app.run(debug=True)

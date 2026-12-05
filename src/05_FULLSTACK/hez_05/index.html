@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Notes</h1>
+    <ul>
+
+    </ul>
+    <form action="/new-note" method="GET">
+        <label for="note" >New Note:</label>
+        <input type="text" id="note" name="note">
+        <button>Save</button>
+        <button>Clear</button>
+    </form>
+</body>
+
+<script>
+    async function getNotes(){        
+        let question = await fetch("/notes")
+        let data = await question.json()
+        
+        return data
+    }
+    getNotes().then((notes)=>{
+        console.log(notes)
+        let list = document.querySelector("ul")
+
+        for(const note in notes){
+            let item = document.createElement("li")
+            item.textContent = notes[note]
+            list.append(item)
+        }
+    })
+</script>
+</html>
